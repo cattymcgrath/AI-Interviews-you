@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catherine Mc Grath — Senior Quality Assurance Specialist &amp; AI Champion</title>
+  <meta name="description" content="Senior QA Specialist, Scrum Master, and AI Champion automating compliance, reliability analytics, and complaint workflows at Integra LifeSciences.">
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:title" content="Catherine Mc Grath — Senior Quality Assurance Specialist &amp; AI Champion">
+  <meta property="og:description" content="Analytical quality, Scrum Master, and AI champion improving and automating regulated workflows across ISO 13485, MDSAP, Power BI/DAX, SQL, and Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catherinemcgrath.github.io/">
+  <!-- Add og:image later: 1200x630 PNG matching dark theme -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Catherine Mc Grath — Senior Quality Assurance Specialist &amp; AI Champion">
+  <meta name="twitter:description" content="Analytical quality, Scrum Master, and AI champion improving and automating regulated workflows across ISO 13485, MDSAP, Power BI/DAX, SQL, and Python.">
+
+  <!-- Favicon (SVG Emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Apply saved theme BEFORE first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #020a18;
+      --bg-grad: linear-gradient(170deg, #020a18 0%, #041028 40%, #06142e 70%, #020a18 100%);
+      --surface: rgba(8, 24, 56, 0.85);
+      --border: rgba(0, 170, 255, 0.12);
+      --border-glow: rgba(0, 170, 255, 0.3);
+      --text: #d0e0f0;
+      --text-bright: #e8f0ff;
+      --text-dim: #6888aa;
+      --neon: #00aaff;
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --amber: #ffaa00;
+      --red: #ff4466;
+      --purple: #aa66ff;
+      --header-bg: rgba(2, 10, 24, 0.72);
+      --grid-color: rgba(255, 255, 255, 0.03);
+      --orb-opacity: 0.08;
+      --btn-hover: rgba(0, 170, 255, 0.12);
+      --cta-text: #020a18;
+    }
+
+    html.light {
+      --bg: #f4f7fb;
+      --bg-grad: linear-gradient(170deg, #f8fafd 0%, #eef3f9 45%, #e8eff8 75%, #f4f7fb 100%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 45, 90, 0.14);
+      --border-glow: rgba(0, 102, 204, 0.35);
+      --text: #22354c;
+      --text-bright: #0c1d33;
+      --text-dim: #546c88;
+      --neon: #0066cc;
+      --cyan: #0080aa;
+      --green: #0d8a52;
+      --amber: #b36b00;
+      --red: #c42343;
+      --purple: #6b38cc;
+      --header-bg: rgba(244, 247, 251, 0.8);
+      --grid-color: rgba(12, 29, 51, 0.035);
+      --orb-opacity: 0.06;
+      --btn-hover: rgba(0, 102, 204, 0.1);
+      --cta-text: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Depth Layer 1: Fixed full-page gradient */
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-grad);
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    /* Background Depth Layer 2: Subtle 60px grid overlay at ~3% opacity */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Background Depth Layer 3: Large blurred radial orbs OUTSIDE the 880px column */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: var(--orb-opacity);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: var(--neon);
+      top: -100px;
+      left: -180px;
+      animation: orbit1 28s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      background: var(--purple);
+      top: 28%;
+      right: -220px;
+      animation: orbit2 34s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      background: var(--cyan);
+      bottom: -140px;
+      left: -140px;
+      animation: orbit3 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbit1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 140px) scale(1.08); }
+    }
+
+    @keyframes orbit2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-50px, -120px) scale(1.06); }
+    }
+
+    @keyframes orbit3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, -90px) scale(1.1); }
+    }
+
+    /* Links */
+    a {
+      color: var(--neon);
+      text-decoration: none;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    /* Sticky frosted-glass header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--border-glow);
+      color: var(--cyan);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--neon);
+      outline-offset: 2px;
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Toggle icon visibility for theme */
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+    html.light .icon-sun { display: none; }
+    html.light .icon-moon { display: block; }
+
+    /* Content Layer */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-bright);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .hero-role {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 500;
+      color: var(--neon);
+      margin-bottom: 22px;
+    }
+
+    .hero-line {
+      font-size: clamp(1.15rem, 2.6vw, 1.42rem);
+      font-weight: 400;
+      color: var(--text-bright);
+      line-height: 1.5;
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--neon);
+      color: var(--cta-text);
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--cyan);
+      color: var(--cta-text);
+      text-shadow: none;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(0, 170, 255, 0.3);
+    }
+
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* Collapsible Sections */
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .section-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      color: var(--text-bright);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .section-toggle:hover {
+      background: var(--btn-hover);
+    }
+
+    .section-toggle:focus-visible {
+      outline: 2px solid var(--neon);
+      outline-offset: -2px;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .step-num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--neon);
+      border: 1px solid var(--border-glow);
+      background: rgba(0, 170, 255, 0.08);
+    }
+
+    .section-title {
+      line-height: 1.35;
+    }
+
+    .toggle-symbol {
+      flex: 0 0 auto;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text-dim);
+      width: 24px;
+      text-align: center;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .section-toggle:hover .toggle-symbol {
+      color: var(--cyan);
+    }
+
+    /* Smooth accordion animation using CSS grid */
+    .section-panel {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .section-panel.collapsed {
+      grid-template-rows: 0fr;
+    }
+
+    .section-inner {
+      overflow: hidden;
+    }
+
+    .section-body {
+      padding: 0 22px 22px 66px;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .section-body p + p,
+    .section-body p + ul,
+    .section-body ul + p {
+      margin-top: 12px;
+    }
+
+    .section-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-body li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .section-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon);
+    }
+
+    .highlight {
+      color: var(--text-bright);
+      font-weight: 500;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .contact-label {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 24px 20px 36px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 46px 0 36px;
+      }
+
+      .section-toggle {
+        padding: 16px;
+      }
+
+      .section-body {
+        padding: 0 16px 18px 16px;
+      }
+
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">Catherine Mc Grath</div>
+      <div class="header-actions">
+        <button
+          id="toggleAllBtn"
+          class="icon-btn"
+          type="button"
+          title="Collapse all sections"
+          aria-label="Collapse all sections"
+        >
+          <svg id="toggleAllIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+        <button
+          id="themeBtn"
+          class="icon-btn"
+          type="button"
+          title="Toggle light/dark theme"
+          aria-label="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Introduction">
+      <h1 class="hero-name">Catherine Mc Grath</h1>
+      <p class="hero-role">Senior Quality Assurance Specialist &amp; AI Champion, Integra LifeSciences</p>
+      <p class="hero-line">Senior QA Specialist, Scrum Master, and AI Champion automating compliance, reliability analytics, and complaint workflows at Integra LifeSciences.</p>
+      <a class="cta-btn" href="#contact">Get in touch</a>
+    </section>
+
+    <div class="sections">
+      <!-- Section 1 -->
+      <article class="card">
+        <button class="section-toggle" type="button" aria-expanded="true" aria-controls="panel-1">
+          <span class="section-head-left">
+            <span class="step-num">1</span>
+            <span class="section-title">AI Agents &amp; Workflow Automation</span>
+          </span>
+          <span class="toggle-symbol" aria-hidden="true">&minus;</span>
+        </button>
+        <div class="section-panel" id="panel-1">
+          <div class="section-inner">
+            <div class="section-body">
+              <p>Analytical quality, Scrum Master, and AI champion improving and automating regulated workflows across ISO 13485, MDSAP, Power BI/DAX, SQL, and Python.</p>
+              <ul>
+                <li>AI agent prototypes at Integra for customer complaints and MDSAP / ISO 13485 compliance, plus standardized responses and a Book of Defects</li>
+                <li>Site AI Champion designing and leading interactive Microsoft Copilot training workshops to upskill team members and support site-wide AI adoption</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 2 -->
+      <article class="card">
+        <button class="section-toggle" type="button" aria-expanded="true" aria-controls="panel-2">
+          <span class="section-head-left">
+            <span class="step-num">2</span>
+            <span class="section-title">Reliability, Control Charts &amp; CAPA Reporting (Power BI, DAX, SQL &amp; Python)</span>
+          </span>
+          <span class="toggle-symbol" aria-hidden="true">&minus;</span>
+        </button>
+        <div class="section-panel" id="panel-2">
+          <div class="section-inner">
+            <div class="section-body">
+              <ul>
+                <li>Automating control charts, risk and reliability calculations (including B10/B50 via Power BI, DAX, SQL, and Python), and a CAPA dashboard for CAPA timeliness</li>
+                <li>Automated Power BI dashboards featuring I-MR control charts for real-time complaint trending and process monitoring</li>
+                <li>SQL queries and statistical analysis modeling reliability complaint metrics, including B10 and B50 life distributions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 3 -->
+      <article class="card">
+        <button class="section-toggle" type="button" aria-expanded="true" aria-controls="panel-3">
+          <span class="section-head-left">
+            <span class="step-num">3</span>
+            <span class="section-title">Regulatory, Agile/Scrum &amp; Six Sigma Background</span>
+          </span>
+          <span class="toggle-symbol" aria-hidden="true">&minus;</span>
+        </button>
+        <div class="section-panel" id="panel-3">
+          <div class="section-inner">
+            <div class="section-body">
+              <ul>
+                <li>Previous employer: recouping supplier costs project achieving €500K in annualized savings</li>
+                <li>Quality management, internal/lead auditing (ISO 13485), CAPA Champion &amp; investigations, risk assessment, and MDSAP audit backroom management</li>
+                <li>Agile/Scrum delivery paired with Six Sigma root-cause problem solving (8D, FTA, FMEA, PDCA) across medical device and automotive environments</li>
+                <li>Regulatory and reporting experience covering MDR, MIR, PMDA, HIA, and PSUR</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 4 -->
+      <article class="card">
+        <button class="section-toggle" type="button" aria-expanded="true" aria-controls="panel-4">
+          <span class="section-head-left">
+            <span class="step-num">4</span>
+            <span class="section-title">Credentials &amp; Upskilling (Lean Six Sigma Black Belt, Scrum Master, Python, SQL &amp; Data Analytics)</span>
+          </span>
+          <span class="toggle-symbol" aria-hidden="true">&minus;</span>
+        </button>
+        <div class="section-panel" id="panel-4">
+          <div class="section-inner">
+            <div class="section-body">
+              <ul>
+                <li><span class="highlight">Lean Six Sigma Black Belt</span> &amp; <span class="highlight">IRCA ISO 13485: 2016 Lead Auditor</span></li>
+                <li><span class="highlight">Diploma in Lean &amp; Six Sigma (Green Belt)</span> — 1st Class Honours, NUI Galway</li>
+                <li><span class="highlight">Diploma in Safety, Health &amp; Welfare at Work</span> — 1st Class Honours, University of Limerick</li>
+                <li><span class="highlight">M.Sc. in Environmental Resources</span> (University of Salford) &amp; <span class="highlight">B.A. in English and Geography</span> (NUI Maynooth)</li>
+                <li><span class="highlight">Scrum Master</span> training/coursework, <span class="highlight">SQL &amp; Relational Databases</span> (Codecademy), and <span class="highlight">Artificial Intelligence &amp; Python Programming</span> (Cisco Networking Academy)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 5 -->
+      <article class="card" id="contact">
+        <button class="section-toggle" type="button" aria-expanded="true" aria-controls="panel-5">
+          <span class="section-head-left">
+            <span class="step-num">5</span>
+            <span class="section-title">Contact &amp; Next Steps</span>
+          </span>
+          <span class="toggle-symbol" aria-hidden="true">&minus;</span>
+        </button>
+        <div class="section-panel" id="panel-5">
+          <div class="section-inner">
+            <div class="section-body">
+              <p>Open to conversations with future employers, recruiters, colleagues, and peers about quality leadership, process automation, and AI adoption in regulated environments.</p>
+              <div class="contact-grid">
+                <div class="contact-item">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:cattymcgrath@gmail.com">cattymcgrath@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:0857650197">0857650197</a>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-label">Location</span>
+                  <span>Blueball, Co. Offaly</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Catherine Mc Grath &copy; <span id="year">2026</span></span>
+      <span>Built with the AI Badge</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Theme toggle
+      var themeBtn = document.getElementById('themeBtn');
+      themeBtn.addEventListener('click', function () {
+        var isLight = document.documentElement.classList.toggle('light');
+        try {
+          localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        } catch (e) {}
+      });
+
+      // Collapsible sections
+      var toggles = Array.prototype.slice.call(document.querySelectorAll('.section-toggle'));
+      var toggleAllBtn = document.getElementById('toggleAllBtn');
+
+      function setSectionState(btn, open) {
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = document.getElementById(panelId);
+        var symbol = btn.querySelector('.toggle-symbol');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (panel) {
+          panel.classList.toggle('collapsed', !open);
+        }
+        if (symbol) {
+          symbol.textContent = open ? '\u2212' : '+';
+        }
+      }
+
+      function updateToggleAllTooltip() {
+        var anyOpen = toggles.some(function (b) {
+          return b.getAttribute('aria-expanded') === 'true';
+        });
+        var label = anyOpen ? 'Collapse all sections' : 'Expand all sections';
+        toggleAllBtn.setAttribute('title', label);
+        toggleAllBtn.setAttribute('aria-label', label);
+      }
+
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          setSectionState(btn, !isOpen);
+          updateToggleAllTooltip();
+        });
+      });
+
+      toggleAllBtn.addEventListener('click', function () {
+        var anyOpen = toggles.some(function (b) {
+          return b.getAttribute('aria-expanded') === 'true';
+        });
+        toggles.forEach(function (btn) {
+          setSectionState(btn, !anyOpen);
+        });
+        updateToggleAllTooltip();
+      });
+
+      updateToggleAllTooltip();
+    })();
+  </script>
+</body>
+</html>
